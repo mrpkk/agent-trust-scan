@@ -18,7 +18,7 @@
  .cta{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:10px;background:#d4a24e;color:#0d1117;font-weight:700;text-decoration:none}
 </style></head><body><main>
 <h1>Agent Spend Audit</h1>
-<p class="meta" style="border:1px solid #d4a24e;border-radius:8px;padding:10px 12px;background:#1a1408;color:#e6edf3">Checkout is temporarily unavailable. Pay directly to the address in <a href="#addr">How to pay</a>; we verify the transfer and reply within one business day.</p>
+<p class="meta" style="border:1px solid #d4a24e;border-radius:8px;padding:10px 12px;background:#1a1408;color:#e6edf3">Automated checkout is temporarily unavailable. USDC and RU cards work below; international cards and Stars — on request. We reply within one business day.</p>
 <p>One month of your agent logs, five working days, one report: where the money leaks and in what order to fix it.
 No card, no account, no subscription.</p>
 
@@ -42,7 +42,7 @@ No card, no account, no subscription.</p>
 </ul>
 <p class="meta">See what it looks like before you pay: <a href="https://mrpkk.github.io/nidhipati/sample-spend-audit.html">a sample report</a> — the real output of the open CLI on a synthetic 44-row export, every finding with its row number and evidence. It is not a client result, and we say so on the page.</p>
 
-<h2>How to pay</h2>
+<h2>Pay in USDC</h2>
 <div class="pay">
 <p><a class="cta" href="#addr" style="display:inline-block;margin:0 0 12px">Pay $199 — direct USDC</a></p>
 <p class="meta">The checkout is temporarily unavailable; the address below is the working path.</p>
@@ -52,6 +52,14 @@ No card, no account, no subscription.</p>
 <a href="mailto:maxim.pkk@gmail.com?subject=Agent%20Spend%20Audit%20-%20payment" style="margin-left:10px;color:#d4a24e">Send tx hash</a>
 <p class="meta">Pay directly and email the transaction hash to <a href="mailto:maxim.pkk@gmail.com?subject=Agent%20Spend%20Audit%20-%20payment">maxim.pkk@gmail.com</a> with the subject “Agent Spend Audit”. We reply within one business day with the intake form (log export, provider list, period).</p>
 <p class="meta">Not ready to pay $199? Start with a <a href="https://mrpkk.github.io/nidhipati/free-spend-audit.html">free spend scan</a> — one flow, read-only, no keys. It shows what the audit would look at.</p>
+</div>
+
+<h2>Pay by card (RUB)</h2>
+<div class="pay">
+<p>Russian cards via Robokassa — <b>16 525 ₽</b> (≈ $199 at 83.04 ₽/$).</p>
+<p><a class="cta" href="https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=ailegal&amp;OutSum=16525.00&amp;InvId=0&amp;Description=Agent+Spend+Audit&amp;SignatureValue=10cc2c4f6ca015ff21a6cf06b8539b2c&amp;SuccessURL=https%3A%2F%2Fmrpkk.github.io%2Fagent-trust-scan%2Faudit%2F%3Fpaid%3D1&amp;FailURL=https%3A%2F%2Fmrpkk.github.io%2Fagent-trust-scan%2Faudit%2F%3Ffailed%3D1">Pay 16 525 ₽ by card</a></p>
+<p class="meta">The automated checkout is down; card payments are confirmed manually within one business day. Email the receipt to <a href="mailto:maxim.pkk@gmail.com?subject=Agent%20Spend%20Audit%20-%20card">maxim.pkk@gmail.com</a> with the subject “Agent Spend Audit”.</p>
+<p class="meta">International cards and Telegram Stars — on request by email; we send a link or invoice the same day.</p>
 </div>
 
 <h2>Why us</h2>
