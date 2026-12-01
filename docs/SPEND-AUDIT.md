@@ -41,11 +41,11 @@ AI FinOps and LLM observability tools show what you spent. They do not prove the
 | Service | Price |
 |---|---|
 | Free Agent Spend Scan (one flow, one week) | **0** |
-| Agent Spend Audit (one month of logs, five working days) | **$500** flat, USDC on Base |
+| Agent Spend Audit (one month of logs, five working days) | **$199** flat, USDC on Base |
 | Control retainer | **$1,500/mo** |
 | Agent Wallet Security Review (threat model, live prompt-injection tests, retest) | **$2,500** |
 
-No calls. Written scope and written report. The audit price is $500 flat: the fee is for
+No calls. Written scope and written report. The audit price is $199 flat: the fee is for
 the audit, not for a recovery outcome. If the records show no leaks, the report says so
 and there is no fee for finding nothing.
 
