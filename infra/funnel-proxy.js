@@ -18,6 +18,9 @@ async function handle(request) {
   if ((h === "rta.lat" || h === "www.rta.lat") && offer) {
     return Response.redirect(`https://mrpkk.github.io/agent-trust-scan/offers/${offer[1]}/`, 302);
   }
+  if (h === "nidhipati.ailegal.legal" && u.pathname.startsWith("/pay/card")) {
+    return Response.redirect(AUDIT, 302);
+  }
   let base = "https://nova.taild3bb42.ts.net";
   if (h === "nidhipati.ailegal.legal") base = "https://nova.taild3bb42.ts.net:8443";
   else if (h === "ailegal.legal" || h === "www.ailegal.legal") base = "https://nova.taild3bb42.ts.net:10000";
