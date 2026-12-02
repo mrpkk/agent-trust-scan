@@ -6,21 +6,25 @@
 
 Two independent ingress paths:
 
-**A. Main sites + checkout (Worker → Funnel):**
+**A. Checkout + ailegal.legal (Worker → Funnel):**
 
 ```
 browser
-  → Cloudflare edge (TLS for rta.lat / ailegal.legal)
-  → Cloudflare Worker `funnel-proxy` (routes by hostname)
+  → Cloudflare edge (TLS)
+  → Cloudflare Worker `funnel-proxy` (ailegal.legal, www.ailegal.legal, nidhipati.ailegal.legal)
   → Tailscale Funnel
-       443  → 127.0.0.1:8180  ṚTA (rta.service)
        8443 → 127.0.0.1:8291  nidhipati checkout (nidhipati-mcp.service)
       10000 → 127.0.0.1:8091  AILegal frontend (ailegal-frontend.service)
 ```
 
-**B. Portfolio subdomains (Cloudflare Tunnel, recovered 02.12):**
+The Worker also keeps specific redirects on `rta.lat`/`www.rta.lat`: `/audit`, `/data-rescue`,
+`/pdf-to-excel`, `/wordpress-fix` → GitHub Pages.
+
+**B. rta.lat + portfolio subdomains (rta Cloudflare Tunnel, active):**
 
 ```
+rta.lat, www.rta.lat   → rta tunnel → 127.0.0.1:8180
+rta.lat/hub, /hub/status → rta tunnel → 127.0.0.1:8193
 attest.rta.lat        → rta tunnel → 127.0.0.1:8185
 aibiz.rta.lat         → rta tunnel → 127.0.0.1:8098 / 8294 / 54323
 karta.rta.lat         → rta tunnel → 127.0.0.1:8295
@@ -28,7 +32,8 @@ drift.ailegal.legal   → rta tunnel → 127.0.0.1:8095
 pramana.rta.lat       → rta tunnel → 127.0.0.1:8011
 ```
 
-The Cloudflare Tunnel (`rta`, `e210…`) has an active connector again. The ailegal tunnel (`ed4acc95…`) is inactive; the `ailegal.legal` and `nidhipati` hostnames are served by path A.
+The broad `rta.lat/*` and `www.rta.lat/*` Worker routes were removed on 02.12 to restore
+`/hub` via the tunnel; the specific offer routes remain. The rta tunnel has an active connector.
 
 ## What is automated
 
@@ -36,7 +41,7 @@ The Cloudflare Tunnel (`rta`, `e210…`) has an active connector again. The aile
 |---|---|
 | Local services | `Restart=always` in systemd units (rta, nidhipati-mcp, ailegal-api, attest, drift, karta-demo, pramana-mcp, aibiz-mcp, aibiz-radar) |
 | Funnel config | `site-health.timer` every 5 min checks `tailscale funnel status`; missing ports are re-applied |
-| Portfolio subdomains | `site-health.py` checks 8 URLs; restarts the local services; restarts `rta-tunnel` only if it has no connector, at most once per 15 min |
+| Portfolio subdomains | `site-health.py` checks **10 URLs** (incl. `/hub`, `/hub/status`); restarts the local services; restarts `rta-tunnel` only if it has no connector, at most once per 15 min |
 | Origin down | Worker serves a maintenance page with the audit page, direct USDC address and the Robokassa link (including for `/pay/*`); no redirect loop |
 | Monitoring | `site-health.py` logs to `/tmp/opencode/site-health.log`; Telegram alert via `shared/alert.sh` only on state change |
 | Worker recovery | `infra/deploy-worker.sh` redeploys the script and routes from `infra/funnel-proxy.js` |
@@ -45,8 +50,8 @@ Old `public-health.timer` is disabled: it restarted xray and the Cloudflare tunn
 
 ## Known single points of failure
 
-1. **This machine / Tailscale.** If the host or tailnet is down, the Funnel is down. The Worker then serves the maintenance page, but the apps are offline. The portfolio subdomains also depend on this host and on the rta tunnel.
-2. **Cloudflare account / Worker.** If the Worker is deleted or the token is lost, the branded domains fail. The GitHub Pages audit page remains reachable. The subdomains would still work through the rta tunnel.
+1. **This machine / Tailscale.** If the host or tailnet is down, the checkout/ailegal.legal (Tailscale Funnel) and rta.lat/subdomains (rta tunnel) are down. The Worker still serves the maintenance page for ailegal/nidhipati, but the apps are offline; rta.lat has no Worker fallback now.
+2. **Cloudflare account / Worker.** If the Worker is deleted or the token is lost, ailegal.legal and the checkout fail; rta.lat and the portfolio subdomains still work through the rta tunnel. The GitHub Pages audit page remains reachable.
 3. **Cloudflare edge.** Out of our control.
 4. **The Worker token** (`CLOUDFLARE_API_TOKEN_WORKERS`) is in `~/.env`; rotate it if leaked and update the env. The deploy script reads it from there.
 
