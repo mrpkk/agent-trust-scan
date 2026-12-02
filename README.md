@@ -65,11 +65,11 @@ A paid **Agent Wallet Security Review** adds manual threat modeling, live prompt
 ```bash
 $ agent-trust-scan scan examples/vulnerable-agent
 # Agent Trust Scan
-**Score:** 0/100 — CRITICAL
+**Score:** 3/100 — CRITICAL
 ...
 ```
 
-See [`docs/SAMPLE-REPORT.md`](docs/SAMPLE-REPORT.md) for a full report against an intentionally vulnerable example, [`docs/FIELD-NOTES.md`](docs/FIELD-NOTES.md) for aggregate notes from three public x402/agent repos, and [`docs/X402-UPTO-RISKS.md`](docs/X402-UPTO-RISKS.md) for the `upto` settlement checks.
+See [`docs/SAMPLE-REPORT.md`](docs/SAMPLE-REPORT.md) for a full report against an intentionally vulnerable example, [`docs/demo-before-after.html`](https://mrpkk.github.io/agent-trust-scan/demo-before-after.html) for the same example fixed step by step (3/100 → 100/100, every change in the repo), [`docs/FIELD-NOTES.md`](docs/FIELD-NOTES.md) for aggregate notes from three public x402/agent repos, and [`docs/X402-UPTO-RISKS.md`](docs/X402-UPTO-RISKS.md) for the `upto` settlement checks.
 
 ## Free scan
 
