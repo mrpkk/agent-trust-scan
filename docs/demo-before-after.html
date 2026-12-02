@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: a deliberately unsafe agent, before and after — Agent Trust Scan</title>
+<meta name="description" content="A demo, not a client case: the vulnerable example scores 3/100, the fixed version 100/100. Every fix is in the repo; the static score is not a proof.">
+<link rel="canonical" href="https://mrpkk.github.io/agent-trust-scan/demo-before-after.html">
+<style>
+ body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+ main{max-width:860px;margin:0 auto;padding:44px 20px 80px}
+ h1{font-size:32px;line-height:1.2;margin:0 0 10px} h2{font-size:20px;margin:30px 0 8px}
+ p,li{color:#c9d1d9} a{color:#d4a24e}
+ code{background:#161b22;padding:2px 5px;border-radius:5px;font-size:14px}
+ .meta{color:#8b949e;font-size:13px}
+ .cta{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:10px;background:#d4a24e;color:#0d1117;font-weight:700;text-decoration:none}
+ .box{border:1px solid #30363d;border-radius:12px;padding:18px;background:#11161d;margin:20px 0}
+ table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+ th,td{border:1px solid #30363d;padding:7px 9px;text-align:left;vertical-align:top}
+ th{background:#161b22}
+</style></head><body><main>
+<h1>Demo: a deliberately unsafe agent, before and after</h1>
+<p><b>This is a demo, not a client case.</b> The scanner ships with a deliberately unsafe example (<code>examples/vulnerable-agent</code>). We fixed every finding in a second example (<code>examples/fixed-agent</code>) and re-ran the same scan. Both reports are in the repository.</p>
+
+<h2>Before</h2>
+<table>
+<tr><th>Score</th><th>Findings</th></tr>
+<tr><td><b>3/100</b> — CRITICAL</td><td>1 critical · 2 high · 6 medium</td></tr>
+</table>
+<ul>
+<li><b>Critical:</b> a private key written in <code>config.py</code>.</li>
+<li><b>High:</b> <code>approve(spender, type(uint256).max)</code> — an unlimited allowance.</li>
+<li><b>High:</b> <code>eval(tool_output)</code> — tool output executed as code.</li>
+<li><b>Medium:</b> no human approval, no kill switch, no spend limit, no audit log.</li>
+<li><b>Medium:</b> x402 disabled, on testnet, price below the rail cost, no receipt check.</li>
+</ul>
+
+<h2>What changed</h2>
+<table>
+<tr><th>Control</th><th>Fix</th></tr>
+<tr><td>Secret</td><td>Key read from <code>AGENT_PRIVATE_KEY</code>, never in the repo or the prompt.</td></tr>
+<tr><td>Allowance</td><td>Approve the exact amount, not <code>uint256.max</code>.</td></tr>
+<tr><td>Tool output</td><td><code>json.loads()</code> instead of <code>eval()</code>.</td></tr>
+<tr><td>Policy</td><td>Kill switch, per-call cap, daily cap and human approval checked <i>before</i> signing.</td></tr>
+<tr><td>Settlement</td><td>Wait for the receipt, check <code>status</code> and the tx hash; a 200 response is not a payment.</td></tr>
+<tr><td>Evidence</td><td>Append-only audit line per payment: amount, payee, approved, tx hash.</td></tr>
+<tr><td>Rail</td><td>x402 enabled on Base mainnet, price $0.05 — above the ~$0.002 rail cost.</td></tr>
+</table>
+
+<h2>After</h2>
+<table>
+<tr><th>Score</th><th>Findings</th></tr>
+<tr><td><b>100/100</b> — PASS</td><td>0 critical · 0 high · 0 medium</td></tr>
+</table>
+<p>The fixed demo runs: <code>AGENT_PRIVATE_KEY=… python3 agent.py</code> returns a tx hash and writes one audit line.</p>
+
+<div class="box">
+<h2>What the score does and does not mean</h2>
+<p>The score is a <b>static heuristic</b> over 12 checks. 100/100 means these 12 checks found nothing — not that the agent is safe. A real review reads the flow, the logs and the settlement records; that is what the paid audit is for.</p>
+<p class="meta">Reports: <a href="https://mrpkk.github.io/agent-trust-scan/demo-before.md">demo-before.md</a> and <a href="https://mrpkk.github.io/agent-trust-scan/demo-after.md">demo-after.md</a>. Code: <a href="https://github.com/mrpkk/agent-trust-scan/tree/main/examples/vulnerable-agent">vulnerable-agent</a> and <a href="https://github.com/mrpkk/agent-trust-scan/tree/main/examples/fixed-agent">fixed-agent</a>.</p>
+</div>
+
+<h2>Want this applied to your logs?</h2>
+<p>Agent Spend Audit — one month of logs, five working days, a written report with the fix order. <b>$199</b>, USDC on Base; RU card 16 525 ₽.</p>
+<a class="cta" href="https://mrpkk.github.io/agent-trust-scan/audit/">Audit page</a>
+<a class="cta" style="background:#30363d;color:#e6edf3" href="https://github.com/mrpkk/agent-trust-scan">Repository</a>
+
+<p class="meta">Nidhipati / Agent Trust. No client names, no invented numbers; the two scores come from the same public scanner.</p>
+</main></body></html>
