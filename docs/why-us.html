@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why us — we built the controls we audit</title>
+<meta name="description" content="Agent Spend Audit: the team behind KARTA, attest, drift and agent-trust-scan applies the same payment-control checklist to your logs.">
+<link rel="canonical" href="https://mrpkk.github.io/agent-trust-scan/why-us.html">
+<style>
+ body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+ main{max-width:860px;margin:0 auto;padding:44px 20px 80px}
+ h1{font-size:32px;line-height:1.2;margin:0 0 10px} h2{font-size:20px;margin:28px 0 8px}
+ p,li{color:#c9d1d9} a{color:#d4a24e}
+ .meta{color:#8b949e;font-size:13px}
+ .cta{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:10px;background:#d4a24e;color:#0d1117;font-weight:700;text-decoration:none}
+ .box{border:1px solid #30363d;border-radius:12px;padding:18px;background:#11161d;margin:20px 0}
+</style></head><body><main>
+<h1>We built the controls we audit</h1>
+<p>This is not a consultancy that read about agent payments. The audit applies the same controls we run ourselves:</p>
+
+<h2>The stack behind the checklist</h2>
+<ul>
+<li><b><a href="https://karta.rta.lat/">KARTA</a></b> (demo) — policy envelope, kill switch and a signed receipt; the model only asks, the gate decides.</li>
+<li><b>attest</b> — Ed25519 artifact verification and receipt verification that works offline; 852 tests, live at <a href="https://attest.rta.lat/">attest.rta.lat</a>.</li>
+<li><b>drift</b> — continuous mandate enforcement for agent payments; live at <a href="https://drift.ailegal.legal/">drift.ailegal.legal</a>.</li>
+<li><b><a href="https://nidhipati.ailegal.legal/">nidhipati</a></b> — Proof of Spend: a receipt that binds the mandate, amount, asset, network, payee, tx hash and usage.</li>
+<li><b>agent-trust-scan</b> — open-source static scanner: secrets, unlimited approvals, missing caps, kill switch, x402 boundaries; <a href="https://github.com/mrpkk/agent-trust-scan">GitHub</a>.</li>
+</ul>
+
+<h2>What the audit adds</h2>
+<p>A static scan is a heuristic. The paid audit is a human review of one month of logs, five working days, with a written report: each leak, the line or pattern it came from, the recoverable amount, and the fix order.</p>
+
+<h2>Boundaries, stated plainly</h2>
+<ul>
+<li>No custody, no private keys, no account.</li>
+<li>Not a statutory audit and not legal advice.</li>
+<li>If the records show no leaks, the report says so; we do not invent findings.</li>
+<li>The scanner's report says what it did not check; the audit says the same.</li>
+</ul>
+
+<div class="box">
+<h2>Start with the evidence</h2>
+<p>Agent Spend Audit — <b>$199</b>, USDC on Base; RU card 16 525 ₽. A free 10-point scan is available first.</p>
+<a class="cta" href="https://mrpkk.github.io/agent-trust-scan/audit/">Audit page</a>
+<a class="cta" style="background:#30363d;color:#e6edf3" href="https://mrpkk.github.io/agent-trust-scan/checklist.html">10-check checklist</a>
+</div>
+</main></body></html>
