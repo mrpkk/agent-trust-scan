@@ -11,6 +11,13 @@ addEventListener("fetch", (event) => event.respondWith(handle(event.request)));
 async function handle(request) {
   const u = new URL(request.url);
   const h = u.hostname;
+  if ((h === "rta.lat" || h === "www.rta.lat") && (u.pathname === "/audit" || u.pathname.startsWith("/audit/"))) {
+    return Response.redirect("https://mrpkk.github.io/agent-trust-scan/audit/", 302);
+  }
+  const offer = u.pathname.match(/^\/(data-rescue|pdf-to-excel|wordpress-fix)(?:\/.*)?$/);
+  if ((h === "rta.lat" || h === "www.rta.lat") && offer) {
+    return Response.redirect(`https://mrpkk.github.io/agent-trust-scan/offers/${offer[1]}/`, 302);
+  }
   let base = "https://nova.taild3bb42.ts.net";
   if (h === "nidhipati.ailegal.legal") base = "https://nova.taild3bb42.ts.net:8443";
   else if (h === "ailegal.legal" || h === "www.ailegal.legal") base = "https://nova.taild3bb42.ts.net:10000";
