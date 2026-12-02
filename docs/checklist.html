@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent payment security checklist — 10 checks before an agent moves money</title>
+<meta name="description" content="Ten checks for a gateway, proxy or wallet that enforces agent payments: mandate per action, payee cap, idempotency, receipts, kill switch, evidence, reconciliation.">
+<link rel="canonical" href="https://mrpkk.github.io/agent-trust-scan/checklist.html">
+<style>
+ body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+ main{max-width:860px;margin:0 auto;padding:44px 20px 80px}
+ h1{font-size:32px;line-height:1.2;margin:0 0 10px} h2{font-size:20px;margin:30px 0 8px}
+ p,li{color:#c9d1d9} a{color:#d4a24e}
+ ol{padding-left:22px} li{margin:12px 0}
+ .meta{color:#8b949e;font-size:13px}
+ .cta{display:inline-block;margin:8px 10px 8px 0;padding:12px 20px;border-radius:10px;background:#d4a24e;color:#0d1117;font-weight:700;text-decoration:none}
+ .box{border:1px solid #30363d;border-radius:12px;padding:18px;background:#11161d;margin:20px 0}
+</style></head><body><main>
+<h1>Agent payment security checklist</h1>
+<p>Ten checks before an agent moves money. The order is deliberate: identity first, authorization, settlement, evidence.</p>
+
+<ol>
+<li><b>Mandate per action, not per session.</b> A valid agent identity is not a payment authorization. Re-check payee, amount, asset, network, purpose and expiry for every charge.</li>
+<li><b>Payee allowlist and cap at the proxy.</b> The agent may hold intent; the proxy holds the limit. A cap that exists only in a prompt is advisory once context is attacker-controlled.</li>
+<li><b>Expiry, audience and nonce.</b> Validate the authorization was issued for this merchant, has not expired and has not been used. A token for one service must not settle at another.</li>
+<li><b>Idempotency key per purchase intent.</b> A timeout must not become a second charge. Store the key and return the original result on retry.</li>
+<li><b>Failed and partial calls.</b> A failed call that was billed is a finding. A charge above the quote with no refund row is also a finding.</li>
+<li><b>Receipt bound to the action.</b> Name the mandate, amount, asset, network, payee, tx hash, usage and the artifact/action hash it paid for. A transfer log alone does not say what was bought.</li>
+<li><b>Human approval for exceptions.</b> New payee, amount above cap, or a category outside policy should pause for a human; routine calls inside policy can proceed with a notification and a kill switch.</li>
+<li><b>Kill switch that propagates.</b> One switch stops new authorizations, cancels pending ones where possible, and leaves the audit log intact.</li>
+<li><b>Evidence, not just logs.</b> Store the policy hash, the package/tools hash the agent saw, the mandate hash and the settlement receipt — enough to reconstruct the decision after an incident.</li>
+<li><b>Reconciliation.</b> Match proxy records to the provider invoice or on-chain settlement. Name what is closed, what nobody paid, and what arrived without an invoice. Duplicates count once.</li>
+</ol>
+
+<h2>Where to enforce</h2>
+<p>Enforce at the <b>proxy or gateway</b> for anything that moves money. Agent-side checks are useful for intent and explanation, but they are advisory once the model's context is attacker-controlled. The agent explains, the proxy enforces, the receipt proves.</p>
+
+<h2>What this is not</h2>
+<p class="meta">Not a statutory audit, not legal advice, not a guarantee. It is a control checklist and an evidence format. If a check cannot be answered from the records, the honest answer is “not verified”, not “probably fine”.</p>
+
+<div class="box">
+<h2>Want this applied to your logs?</h2>
+<p>Agent Spend Audit — one month of logs, five working days, a written report with the fix order. <b>$199</b>, USDC on Base; RU card 16 525 ₽.</p>
+<a class="cta" href="https://mrpkk.github.io/agent-trust-scan/audit/">Audit page</a>
+<a class="cta" style="background:#30363d;color:#e6edf3" href="https://mrpkk.github.io/nidhipati/free-spend-audit.html">Free 10-point scan</a>
+</div>
+
+<p class="meta">Source: <a href="https://github.com/mrpkk/agent-trust-scan/blob/main/docs/PAYMENT-PROXY-CHECKLIST.md">PAYMENT-PROXY-CHECKLIST.md</a> · Nidhipati / Agent Trust.</p>
+</main></body></html>
