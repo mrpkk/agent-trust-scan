@@ -7,6 +7,7 @@
 Static security scan for **AI agents with wallets**.
 
 **Landing page:** <https://mrpkk.github.io/agent-trust-scan/>  
+**Demo — a deliberately unsafe agent, before and after:** [3/100 → 100/100](https://mrpkk.github.io/agent-trust-scan/demo-before-after.html)  
 **Free scan request:** <https://github.com/mrpkk/agent-trust-scan/issues/new?template=scan-request.yml>
 
 It looks for the failure modes that turn a helpful agent into a drain:
