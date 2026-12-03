@@ -86,4 +86,4 @@ https://mrpkk.github.io/agent-trust-scan/demo-before-after.html
 
 Если у вас агент с кошельком и есть месяц логов — Spend Audit ($199, 5 рабочих дней,
 отчёт с номерами строк и порядком фиксов) описан здесь:
-https://mrpkk.github.io/agent-trust-scan/audit/
+https://mrpkk.github.io/agent-trust-scan/audit/ru/
